@@ -129,6 +129,7 @@
     border-radius: 5px;
     box-shadow: 0 2px 0 #3a3d44, 0 0 0 1px #000;
   }
+  ol > li:not(:has(.rule-desc)) { cursor: default; transform: none; }
   ol > li.danger { border-left-color: var(--danger); background: #2b1a1d; }
   ol > li.danger::before { background: var(--danger); color: #2c0809; }
 
@@ -296,16 +297,12 @@
 
       <h3>Teams</h3>
       <ol>
-        <li><strong>Max team size:</strong> 5 players.
-          <div class="rule-desc">A team can have at most 5 members. Bigger groups make fights one-sided for everyone else, so keep your team at 5 or fewer.</div>
-        </li>
+        <li><strong>Max team size:</strong> Pending decision.</li>
       </ol>
 
       <h3>Inventory</h3>
       <ol>
-        <li><strong>Kit rules:</strong> Max 2 totems of undying. Maximum TNT Minecarts: 8. Max E-Gaps: 2.
-          <div class="rule-desc">Combat kits are capped to keep fights fair. At any time you may carry at most 2 totems of undying, 8 TNT minecarts, and 2 enchanted golden apples. Bringing more than the limit into a fight breaks this rule.</div>
-        </li>
+        <li><strong>Kit rules:</strong> Pending decision.</li>
       </ol>
 
       <h3>Play Styles</h3>
@@ -360,6 +357,7 @@
 <script>
   // A rule opens after the mouse rests on it for a second, and stays open if clicked.
   document.querySelectorAll('ol > li').forEach(function (li) {
+    if (!li.querySelector('.rule-desc')) return;
     var timer = null;
     var pinned = false;
     function show(open) {
