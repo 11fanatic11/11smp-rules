@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11SMP: From Scratch Rules</title>
+<meta name="description" content="The official rules and playing guidelines for 11SMP: From Scratch.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Link preview, shown when the page is posted in a chat. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rules.11smp.fanaticdev.xyz/">
+<meta property="og:title" content="11SMP: From Scratch Rules">
+<meta property="og:description" content="The official rules and playing guidelines for 11SMP: From Scratch.">
+<meta name="theme-color" content="#111214">
+
+<style>
+  :root {
+    --bg:      #0d0e10;
+    --panel:   #17181b;
+    --panel-2: #202227;
+    --border:  #34373e;
+    --accent:  #a9adb6;
+    --text:    #e9eaed;
+    --muted:   #a3a7b0;
+    --danger:  #e5595c;
+    --green:   #4cb072;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: radial-gradient(900px 480px at 50% -10%, #2b2d32 0%, transparent 70%) no-repeat, var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ---------- Header ---------- */
+  header { text-align: center; padding: 40px 0 8px; }
+
+  /* A light plate, so the black end of the server's gradient stays readable. */
+  .banner {
+    background: linear-gradient(180deg, #f1f2f4, #cfd2d8);
+    border: 3px solid #5c6069;
+    border-radius: 12px;
+    padding: 30px 16px;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, .5);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 7vw, 52px);
+    font-weight: 900;
+    letter-spacing: .5px;
+    line-height: 1.15;
+  }
+  h1 span {
+    background: linear-gradient(90deg, #000 0%, #70747d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tagline { margin-top: 14px; color: var(--muted); font-size: 14px; letter-spacing: .5px; }
+
+  /* ---------- Sections ---------- */
+  .section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px 26px;
+    margin: 26px 0;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .4);
+    counter-reset: rule;
+  }
+  h2 {
+    margin: 4px 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  h3 {
+    margin: 24px 0 10px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+  }
+  h2 + h3 { margin-top: 0; }
+
+  /* ---------- Rules ---------- */
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+
+  ol > li {
+    counter-increment: rule;
+    position: relative;
+    padding: 14px 14px 14px 54px;
+    margin: 8px 0;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid #6d717b;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform .08s ease, border-color .15s ease;
+  }
+  ol > li:hover, ol > li:focus-visible { transform: translateX(3px); border-left-color: #e3e5e9; }
+  ol > li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ol > li::before {
+    content: counter(rule);
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #e3e5e9, #8d919b);
+    color: #101114;
+    font-weight: 800;
+    font-size: 14px;
+    border-radius: 5px;
+    box-shadow: 0 2px 0 #3a3d44, 0 0 0 1px #000;
+  }
+  ol > li.danger { border-left-color: var(--danger); background: #2b1a1d; }
+  ol > li.danger::before { background: var(--danger); color: #2c0809; }
+
+  /* Explanation under a rule, opened by resting the mouse on it, clicking, tapping or pressing Enter. */
+  .rule-desc {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    border-top: 1px solid transparent;
+    transition: max-height .45s ease, opacity .4s ease, margin-top .4s ease, padding-top .4s ease;
+  }
+  li.desc-open .rule-desc {
+    max-height: 340px;
+    opacity: 1;
+    margin-top: 11px;
+    padding-top: 11px;
+    border-top-color: var(--border);
+  }
+
+  ul > li {
+    position: relative;
+    padding: 10px 12px 10px 40px;
+    margin: 7px 0;
+    background: #17261e;
+    border: 1px solid #2c4d3a;
+    border-left: 4px solid var(--green);
+    border-radius: 6px;
+  }
+  ul > li::before { content: "✔"; position: absolute; left: 13px; color: var(--green); font-weight: 900; }
+
+  code {
+    font-family: Consolas, "SF Mono", Menlo, monospace;
+    font-size: 90%;
+    background: #0a0b0c;
+    border: 1px solid #000;
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+  strong { color: #fff; }
+
+  /* ---------- Notice and appeal ---------- */
+  .centered { text-align: center; }
+  .centered h2 { border: 0; margin-bottom: 8px; padding-bottom: 0; }
+  .centered p { margin: 0; font-size: 14.5px; }
+
+  .appeal-btn {
+    font: inherit;
+    font-weight: 800;
+    font-size: 15px;
+    color: #2c0809;
+    background: var(--danger);
+    border: 0;
+    border-radius: 8px;
+    padding: 13px 26px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #7a1c1c;
+  }
+  .appeal-btn:hover { filter: brightness(1.08); }
+  .appeal-panel {
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    text-align: left;
+    transition: max-height .45s ease, margin-top .4s ease, visibility .45s;
+  }
+  .appeal-panel.open { max-height: 480px; visibility: visible; margin-top: 18px; }
+  .appeal-panel p {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--danger);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 560px) {
+    .section { padding: 18px 14px 20px; }
+    ol > li { padding: 12px 12px 12px 50px; }
+    h2 { font-size: 16px; letter-spacing: 1px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+<noscript><style>.rule-desc { max-height: none; opacity: 1; margin-top: 11px; } .appeal-panel { max-height: none; visibility: visible; }</style></noscript>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="banner"><h1><span>11SMP: From Scratch</span></h1></div>
+    <div class="tagline">Server Rules &amp; Guidelines · click or tap a rule for details</div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>In-Game Rules</h2>
+      <ol>
+        <li>Never under any circumstances use a hack client, seed crackers, or other forms of cheating.
+          <div class="rule-desc">Any third-party client or mod that gives you an unfair edge (auto-generating ore locations, or cracking the world seed) is cheating. Stick to vanilla and staff-approved quality-of-life mods only.</div>
+        </li>
+        <li><strong>No X-raying:</strong> Do not use X-Ray, F3+A, or any other way of seeing through walls or terrain.
+          <div class="rule-desc">That covers X-Ray mods and texture packs, F3+A chunk reload tricks, transparent or see-through block packs, freecam, cave finders, ore or block ESP, and any other hack or glitch that lets you see through blocks to find ores, bases, or players. If it shows you something you couldn't see by looking normally, it's X-raying.</div>
+        </li>
+        <li>No auto-totem, auto-clickers, macros, or automation mods such as Baritone. Play with your own hands.
+          <div class="rule-desc">Anything that automates your actions for you is banned. That covers auto-totem modules, auto-clickers, keybind macros, auto-fishing, and pathfinding or auto-mining mods such as Baritone. Staff will catch what automated checks miss, and using one in a fight is treated the same as any other cheat.</div>
+        </li>
+        <li>Do not use chat, voice chat, or <code>/msg</code> (<code>/w</code>, <code>/tell</code>, <code>/r</code>, <code>/reply</code>) to hate against someone for reasons related to their race, sexuality, or identity. This rule is also broken if I, or another admin/moderator, decide you have used chat inappropriately.
+          <div class="rule-desc">Keep every channel (public chat, voice, and private messages) respectful. Slurs and harassment targeting who someone is are never tolerated, and staff have the final say on what counts as inappropriate.</div>
+        </li>
+        <li>Do not share anyone's real-life personal information without their consent.
+          <div class="rule-desc">Posting or threatening to post someone's real name, address, socials, or any private details (doxxing) is never allowed, whether in game, in voice, or in DMs. This applies even if the information was shared with you willingly in the past.</div>
+        </li>
+        <li>Do not post malicious links, IP grabbers, or anything built to harm another player's device or account.
+          <div class="rule-desc">Sharing IP loggers (like Grabify), phishing links, malware, or any link meant to steal information or damage someone's device or account is an instant, permanent ban. If you are not certain a link is safe, don't post it.</div>
+        </li>
+        <li>No advertising other servers, Discords, or communities.
+          <div class="rule-desc">Don't post other server IPs, Discord invites, or promotions in chat, DMs, or voice. Talking about other servers casually is fine, actively trying to pull players away from 11SMP is not.</div>
+        </li>
+        <li>Do not impersonate staff, admins, or other players.
+          <div class="rule-desc">Pretending to be an admin, moderator, or another player to trick, scam, or mislead people is not allowed. Staff will never ask for your password or account details, so treat anyone who does as a scammer.</div>
+        </li>
+        <li><strong>Combat Logging:</strong> You will be permanently banned if you are caught combat logging repeatedly.
+          <div class="rule-desc">Disconnecting to escape a fight is combat logging. The server kills you and takes a life when you do it. Slip up once and you'll be warned; do it again and again, and the ban is permanent. Finish the fight or accept the loss.</div>
+        </li>
+        <li>Do not evade bans with alternate accounts, and do not use alts to gain an unfair advantage.
+          <div class="rule-desc">If you are banned, that ban applies to you, not just one account. Hopping onto an alt to get back on the server extends the ban. Alts used to stack extra kits, dodge PvP consequences, or gang up on someone in a fight are not allowed either.</div>
+        </li>
+        <li class="danger"><strong>Game Breaking Exploits:</strong> Do not use game breaking exploits that may lag or disrupt the server, give you access to unlimited amounts of items, or operator/admin access. (<strong>BREAKING THIS WILL RESULT IN AN IMMEDIATE PERMANENT BAN</strong>)
+          <div class="rule-desc">This covers anything that crashes or lags the server, duplicates items infinitely, or hands you staff-level permissions. There are no warnings and no second chances for this one. The ban is instant.</div>
+        </li>
+        <li>If you find a new dupe or exploit, report it instead of abusing it.
+          <div class="rule-desc">Tripwire and string dupes are fine (see What's Allowed), but if you discover a new item dupe or any exploit that isn't already permitted, report it to staff instead of using or sharing it. Abusing an unreported exploit falls under the game breaking exploits rule above.</div>
+        </li>
+        <li><strong>No base griefing or stealing:</strong> Do not grief or steal from other players' bases.
+          <div class="rule-desc">Breaking, burning, blowing up or otherwise wrecking someone else's base or builds is not allowed, and neither is taking items from their chests, barrels, shulkers or anything else stored there. Loot that drops when you kill a player in a fight is fair game. Fight the player, not their house.</div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>Your 11 Lives</h2>
+      <ol>
+        <li><strong>Everyone has 11 lives.</strong> Every death costs one.
+          <div class="rule-desc">When you run out of lives you are out and can no longer join. Use <code>/lives</code> to see how many you have left.</div>
+        </li>
+        <li><strong>Lives can be traded.</strong> Take them out with <code>/extract</code> and right-click one to use it.
+          <div class="rule-desc"><code>/extract 2</code> turns two of your lives into Life items; you always keep at least one. Whoever right-clicks a Life gains it. Killing someone does not give you their life, and a Life will not save you like a totem does.</div>
+        </li>
+        <li><strong>30 second combat timer.</strong> Do not leave while it is running.
+          <div class="rule-desc">Fighting another player starts the timer, shown above your hotbar. Leaving before it ends kills you, drops your items and costs a life.</div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>Playing Guidelines</h2>
+
+      <h3>Teams</h3>
+      <ol>
+        <li><strong>Max team size:</strong> 5 players.
+          <div class="rule-desc">A team can have at most 5 members. Bigger groups make fights one-sided for everyone else, so keep your team at 5 or fewer.</div>
+        </li>
+      </ol>
+
+      <h3>Inventory</h3>
+      <ol>
+        <li><strong>Kit rules:</strong> Max 2 totems of undying. Maximum TNT Minecarts: 8. Max E-Gaps: 2.
+          <div class="rule-desc">Combat kits are capped to keep fights fair. At any time you may carry at most 2 totems of undying, 8 TNT minecarts, and 2 enchanted golden apples. Bringing more than the limit into a fight breaks this rule.</div>
+        </li>
+      </ol>
+
+      <h3>Play Styles</h3>
+      <ol>
+        <li>No naked killing.
+          <div class="rule-desc">Don't kill players who have no armour or gear equipped. Give them a fair chance to arm up, or leave them alone; hunting the defenceless isn't the vibe.</div>
+        </li>
+        <li><strong>No restocking mid-fight:</strong> Do not grab gear or loot from chests, shulker boxes or your ender chest during a fight.
+          <div class="rule-desc">Once a fight has started, you can't run to storage to resupply. That covers normal chests, barrels, shulker boxes and your ender chest. Stock up before you fight, not during it.</div>
+        </li>
+        <li><strong>No elytras in combat:</strong> Do not fly with an elytra during a fight or while in PvP.
+          <div class="rule-desc">Once you're in a fight, elytras are off limits: no flying away, no firework boosting into a fight, no gliding in to hit someone.</div>
+        </li>
+      </ol>
+
+      <h3>Disallowed Items</h3>
+      <ol>
+        <li>Do not use End Crystals or Respawn Anchors in PvP, or traps.
+          <div class="rule-desc">End crystals and respawn anchors deal huge burst damage and are banned from all combat and trap setups. Keep them out of PvP entirely: no crystal PvP, no anchor traps.</div>
+        </li>
+        <li>No bed bombing in PvP.
+          <div class="rule-desc">Don't blow up beds in the Nether or the End to hurt other players, whether in a fight or as a trap. Like crystals and anchors, bed explosions deal huge burst damage and are banned from all PvP.</div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>What's Allowed</h2>
+      <ul>
+        <li>Griefing spawn</li>
+        <li>PvP</li>
+        <li>Dupers (like tripwire / string dupers), but <strong>NOT ITEM DUPERS</strong></li>
+      </ul>
+    </section>
+
+    <section class="section centered">
+      <h2>⚠ Subject to Change</h2>
+      <p><em>These rules are always subject to change, and admins reserve the right to ban you for any reason we deem fit.</em></p>
+    </section>
+
+    <section class="section centered">
+      <button class="appeal-btn" id="appealBtn" type="button" aria-expanded="false" aria-controls="appealPanel">I've been falsely banned!</button>
+      <div class="appeal-panel" id="appealPanel">
+        <p>Think your ban was a mistake? You can appeal it. Open a <strong>Ban Appeal</strong> with the staff team. Staff will review your appeal and get back to you. <strong>Appeals submitted without any evidence to back them up will be denied</strong>, so make sure to include proof (screenshots, clips, etc.) that your ban was a mistake.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>11SMP: From Scratch</strong> · Rules last updated December 10, 2026</footer>
+</div>
+
+<script>
+  // A rule opens after the mouse rests on it for a second, and stays open if clicked.
+  document.querySelectorAll('ol > li').forEach(function (li) {
+    var timer = null;
+    var pinned = false;
+    function show(open) {
+      li.classList.toggle('desc-open', open);
+      li.setAttribute('aria-expanded', open);
+    }
+    function toggle() {
+      clearTimeout(timer);
+      pinned = !pinned;
+      show(pinned);
+    }
+    li.setAttribute('tabindex', '0');
+    li.setAttribute('aria-expanded', 'false');
+    li.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') timer = setTimeout(function () { show(true); }, 1000);
+    });
+    li.addEventListener('pointerleave', function () {
+      clearTimeout(timer);
+      if (!pinned) show(false);
+    });
+    li.addEventListener('click', toggle);
+    li.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+
+  var appealButton = document.getElementById('appealBtn');
+  appealButton.addEventListener('click', function () {
+    var open = document.getElementById('appealPanel').classList.toggle('open');
+    appealButton.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>
